@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { ArrowUpRight, Briefcase, Building2, Calendar, CheckCircle2, Globe, MapPin } from 'lucide-svelte';
 	import { portfolioData } from '$lib/data/portfolio';
+	import { reveal } from '$lib/actions/reveal';
 
 	const { experiences } = portfolioData;
 </script>
@@ -8,33 +9,36 @@
 <section
 	id="experience"
 	aria-label="Pengalaman Profesional & Magang"
-	class="scroll-slide-curtain z-30 min-h-screen rounded-t-[2.25rem] sm:rounded-t-[3rem] border-t border-emerald-500/35 bg-[#07120e] px-4 pt-16 pb-28 sm:px-8 sm:pt-24 sm:pb-40"
+	class="relative overflow-x-clip bg-[#07120e] px-4 py-20 sm:px-8 sm:py-28"
 >
+	<div class="section-divider" aria-hidden="true"></div>
+
 	<!-- Subtle Emerald Ambient Glow -->
 	<div
-		class="pointer-events-none absolute inset-0 rounded-t-[2.25rem] sm:rounded-t-[3rem] bg-[radial-gradient(circle_at_20%_25%,rgba(16,185,129,0.08),transparent_55%)]"
+		class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_20%_25%,rgba(16,185,129,0.08),transparent_55%)]"
 	></div>
-
-	<!-- Top Curtain Pull-Bar Indicator -->
-	<div class="relative z-10 mx-auto mb-6 h-1.5 w-16 rounded-full bg-emerald-400/35"></div>
 
 	<div class="relative z-10 mx-auto max-w-[1380px]">
 		<!-- Section Header with Giant Watermark -->
-		<div class="scroll-reveal-header relative py-3">
+		<div class="relative py-3">
 			<span
 				aria-hidden="true"
-				class="watermark-title block text-[clamp(3.2rem,10vw,8.8rem)] uppercase tracking-tighter"
+				class="watermark-title watermark-parallax block text-[clamp(3.2rem,10vw,8.8rem)] uppercase tracking-tighter"
 			>
 				EXPERIENCE
 			</span>
 			<div class="relative -mt-6 sm:-mt-12 flex flex-wrap items-end justify-between gap-4">
 				<div>
 					<h2
+						use:reveal={{ delay: 0, y: 20 }}
 						class="font-display text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-zinc-100"
 					>
 						<span class="text-emerald-400">/</span>EXPERIENCE
 					</h2>
-					<p class="mt-2 max-w-xl text-sm sm:text-base text-zinc-400">
+					<p
+						use:reveal={{ delay: 90, y: 18 }}
+						class="mt-2 max-w-xl text-sm sm:text-base text-zinc-400"
+					>
 						Perjalanan profesional dalam mengembangkan aplikasi dan berkolaborasi di lingkungan industri.
 					</p>
 				</div>
@@ -46,7 +50,10 @@
 		<div class="relative mt-12">
 			{#each experiences as exp, index (exp.id)}
 				{@const isLast = index === experiences.length - 1}
-				<div class="group relative grid grid-cols-1 gap-4 lg:grid-cols-12 lg:gap-8 {isLast ? '' : 'pb-10 sm:pb-12'}">
+				<div
+					use:reveal={{ delay: index * 100 }}
+					class="group relative grid grid-cols-1 gap-4 lg:grid-cols-12 lg:gap-8 {isLast ? '' : 'pb-10 sm:pb-12'}"
+				>
 					<!-- Desktop Left Date & Location Rail (3 Cols) -->
 					<div class="hidden lg:flex lg:col-span-3 flex-col items-end pr-8 pt-1.5 text-right">
 						<span

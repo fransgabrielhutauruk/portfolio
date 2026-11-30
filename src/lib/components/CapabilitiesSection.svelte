@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { Plus, Code2, X } from 'lucide-svelte';
 	import { portfolioData } from '$lib/data/portfolio';
+	import { reveal } from '$lib/actions/reveal';
 
 	const { capabilities } = portfolioData;
 
@@ -20,22 +21,24 @@
 
 <section
 	id="capabilities"
-	class="scroll-slide-curtain z-50 min-h-screen rounded-t-[2.25rem] sm:rounded-t-[3rem] border-t border-emerald-500/30 bg-[#09090b] px-4 pt-16 pb-28 sm:px-8 sm:pt-24 sm:pb-40"
+	class="relative overflow-x-clip bg-[#09090b] px-4 py-20 sm:px-8 sm:py-28"
 >
-	<!-- Top Curtain Pull-Bar Indicator -->
-	<div class="mx-auto mb-8 h-1.5 w-16 rounded-full bg-emerald-500/30"></div>
+	<div class="section-divider" aria-hidden="true"></div>
 
 	<div class="mx-auto max-w-[1380px]">
 		<!-- Section Header with Giant Watermark -->
-		<div class="scroll-reveal-header relative py-4">
+		<div class="relative py-4">
 			<span
 				aria-hidden="true"
-				class="watermark-title block text-[clamp(3.4rem,10.5vw,9.2rem)] uppercase tracking-tighter"
+				class="watermark-title watermark-parallax block text-[clamp(3.4rem,10.5vw,9.2rem)] uppercase tracking-tighter"
 			>
 				CAPABILITIES
 			</span>
 			<div class="relative -mt-6 sm:-mt-12 flex flex-wrap items-end justify-between gap-4">
-				<h2 class="font-display text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-zinc-100">
+				<h2
+					use:reveal={{ delay: 0, y: 20 }}
+					class="font-display text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-zinc-100"
+				>
 					<span class="text-emerald-400">/</span>KEAHLIAN &amp; TECH STACK
 				</h2>
 			</div>
@@ -43,10 +46,11 @@
 
 		<!-- Full-Width Horizontal Interactive Rows -->
 		<div role="list" class="mt-12 flex flex-col gap-3">
-			{#each capabilities as item (item.id)}
+			{#each capabilities as item, index (item.id)}
 				{@const isOpen = activeId === item.id}
 				<div
 					role="listitem"
+					use:reveal={{ delay: index * 70 }}
 					class="rounded-3xl border px-4 py-5 sm:px-8 sm:py-7 transition-colors duration-300 {isOpen
 						? 'border-emerald-500/40 bg-gradient-to-r from-[#0d1915] via-[#101c18] to-[#0c1317] shadow-[0_20px_60px_rgba(16,185,129,0.12)]'
 						: 'border-white/10 bg-white/[0.015] hover:border-white/20 hover:bg-white/[0.03]'}"

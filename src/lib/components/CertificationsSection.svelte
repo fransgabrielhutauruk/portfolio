@@ -11,11 +11,14 @@
 		ShieldCheck
 	} from 'lucide-svelte';
 	import { portfolioData } from '$lib/data/portfolio';
+	import { reveal } from '$lib/actions/reveal';
 
 	const { certifications } = portfolioData;
 
 	let currentIndex = $state(0);
 	let visibleCount = $state(3);
+	let touchStartX = 0;
+	let touchStartY = 0;
 
 	let maxIndex = $derived(Math.max(0, certifications.length - visibleCount));
 
@@ -28,6 +31,28 @@
 	function nextSlide() {
 		if (currentIndex < maxIndex) {
 			currentIndex += 1;
+		}
+	}
+
+	function handleTouchStart(event: TouchEvent) {
+		const touch = event.touches[0];
+		if (!touch) return;
+		touchStartX = touch.clientX;
+		touchStartY = touch.clientY;
+	}
+
+	function handleTouchEnd(event: TouchEvent) {
+		const touch = event.changedTouches[0];
+		if (!touch) return;
+		const dx = touch.clientX - touchStartX;
+		const dy = touch.clientY - touchStartY;
+
+		if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+			if (dx < 0) {
+				nextSlide();
+			} else {
+				prevSlide();
+			}
 		}
 	}
 
@@ -55,37 +80,40 @@
 <section
 	id="certifications"
 	aria-label="Sertifikasi & Pelatihan"
-	class="scroll-slide-curtain z-60 min-h-screen flex flex-col justify-center rounded-t-[2.25rem] sm:rounded-t-[3rem] border-t border-emerald-500/35 bg-[#0b1110] px-4 pt-16 pb-28 sm:px-8 sm:pt-24 sm:pb-40"
+	class="relative overflow-x-clip bg-[#0b1110] px-4 py-20 sm:px-8 sm:py-28"
 >
+	<div class="section-divider" aria-hidden="true"></div>
+
 	<!-- Subtle Emerald Studio Glow -->
 	<div
-		class="pointer-events-none absolute inset-0 rounded-t-[2.25rem] sm:rounded-t-[3rem] bg-[radial-gradient(circle_at_75%_20%,rgba(16,185,129,0.08),transparent_55%)]"
+		class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_75%_20%,rgba(16,185,129,0.08),transparent_55%)]"
 	></div>
-
-	<!-- Top Curtain Pull-Bar Indicator -->
-	<div class="relative z-10 mx-auto mb-6 h-1.5 w-16 rounded-full bg-emerald-500/35"></div>
 
 	<div class="relative z-10 mx-auto w-full max-w-[1380px]">
 		<!-- Section Header with Giant Watermark -->
-		<div class="scroll-reveal-header relative flex flex-col items-center justify-center py-4 text-center">
+		<div class="relative flex flex-col items-center justify-center py-4 text-center">
 			<span
 				aria-hidden="true"
-				class="watermark-title text-[clamp(3.1rem,9.8vw,8.6rem)] uppercase tracking-tighter"
+				class="watermark-title watermark-parallax text-[clamp(3.1rem,9.8vw,8.6rem)] uppercase tracking-tighter"
 			>
 				CREDENTIALS
 			</span>
 			<h2
+				use:reveal={{ delay: 0, y: 20 }}
 				class="font-display relative -mt-8 sm:-mt-14 text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-zinc-100"
 			>
 				<span class="text-emerald-400">/</span>SERTIFIKASI &amp; PELATIHAN
 			</h2>
-			<p class="mt-3 max-w-xl text-sm sm:text-base text-zinc-400">
+			<p
+				use:reveal={{ delay: 90, y: 18 }}
+				class="mt-3 max-w-xl text-sm sm:text-base text-zinc-400"
+			>
 				Validasi kompetensi profesi nasional serta pelatihan teknis intensif untuk menjaga standar rekayasa perangkat lunak.
 			</p>
 		</div>
 
 		<!-- Mobile Top Navigation Bar (Above Card so Card Gets Full Width on Phone) -->
-		<div class="mt-8 flex items-center justify-between md:hidden">
+		<div use:reveal={{ delay: 100, y: 16 }} class="mt-8 flex items-center justify-between md:hidden">
 			<span class="font-mono-code text-xs text-zinc-400">
 				SLIDE <strong class="text-emerald-400">0{currentIndex + 1}</strong> / 0{maxIndex + 1}
 			</span>
@@ -120,7 +148,7 @@
 		</div>
 
 		<!-- Horizontal 3-Column Carousel with Side Prev / Next Buttons on Desktop -->
-		<div class="relative mt-4 md:mt-10 flex items-center md:gap-5">
+		<div use:reveal={{ delay: 120 }} class="relative mt-4 md:mt-10 flex items-center md:gap-5">
 			<!-- Left Side Prev Button (Desktop / Tablet Only) -->
 			<button
 				type="button"
@@ -136,7 +164,14 @@
 			</button>
 
 			<!-- Carousel Track Viewport -->
-			<div class="min-w-0 flex-1 overflow-hidden py-4 -my-4">
+			<div
+				role="region"
+				aria-roledescription="carousel"
+				aria-label="Daftar sertifikasi dan pelatihan"
+				ontouchstart={handleTouchStart}
+				ontouchend={handleTouchEnd}
+				class="min-w-0 flex-1 overflow-hidden touch-pan-y py-4 -my-4"
+			>
 				<div
 					class="flex w-full gap-6 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]"
 					style="transform: {currentIndex === 0

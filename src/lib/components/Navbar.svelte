@@ -37,27 +37,7 @@
 		const target = document.getElementById(id);
 		if (!target) return;
 
-		// Because slides use position: sticky, calculate true document offset by summing preceding slides' heights
-		const allSlides: SectionId[] = [
-			'hero',
-			'about',
-			'experience',
-			'work',
-			'capabilities',
-			'certifications',
-			'contact'
-		];
-		const targetIndex = allSlides.indexOf(id);
-		let topOffset = 0;
-
-		for (let i = 0; i < targetIndex; i++) {
-			const el = document.getElementById(allSlides[i]);
-			if (el) {
-				topOffset += el.offsetHeight;
-			}
-		}
-
-		window.scrollTo({ top: topOffset, behavior: 'smooth' });
+		target.scrollIntoView({ behavior: 'smooth', block: 'start' });
 		history.replaceState(null, '', `#${id}`);
 	}
 
@@ -73,11 +53,14 @@
 		];
 
 		const updateActiveSection = () => {
+			if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24) {
+				activeSection = 'contact';
+				return;
+			}
+
 			const triggerLine = window.innerHeight * 0.38;
 			let current: SectionId = 'hero';
 
-			// In a sticky-curtain stack, later slides slide UP over earlier slides.
-			// The last slide whose top edge has crossed above the trigger line is the active slide.
 			for (const id of orderedIds) {
 				const el = document.getElementById(id);
 				if (!el) continue;

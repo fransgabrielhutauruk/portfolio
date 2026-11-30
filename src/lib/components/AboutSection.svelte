@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { Award, BookOpen, Code2, Globe2, GraduationCap, MapPin } from 'lucide-svelte';
 	import { portfolioData } from '$lib/data/portfolio';
+	import { reveal } from '$lib/actions/reveal';
 
 	const { profile, about } = portfolioData;
 </script>
@@ -8,35 +9,35 @@
 <section
 	id="about"
 	aria-label="Tentang {profile.fullName}"
-	class="scroll-slide-curtain z-20 flex min-h-screen flex-col rounded-t-[2.25rem] sm:rounded-t-[3rem] border-t border-emerald-500/35 bg-[#0c1110] px-4 pt-16 pb-28 sm:px-8 sm:pt-24 sm:pb-40"
+	class="relative overflow-x-clip bg-[#0c1110] px-4 py-20 sm:px-8 sm:py-28"
 >
+	<div class="section-divider" aria-hidden="true"></div>
+
 	<!-- Subtle Emerald Ambient Glow -->
 	<div
-		class="pointer-events-none absolute inset-0 rounded-t-[2.25rem] sm:rounded-t-[3rem] bg-[radial-gradient(circle_at_80%_20%,rgba(16,185,129,0.09),transparent_55%)]"
+		class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_80%_20%,rgba(16,185,129,0.09),transparent_55%)]"
 	></div>
 
-	<!-- Top Curtain Pull-Bar Indicator -->
-	<div class="relative z-10 mx-auto mb-6 h-1.5 w-16 rounded-full bg-emerald-500/35"></div>
-
-	<div class="relative z-10 mx-auto my-auto w-full max-w-[1380px]">
+	<div class="relative z-10 mx-auto w-full max-w-[1380px]">
 		<!-- Compact Section Header with Giant Watermark -->
-		<div class="scroll-reveal-header relative py-2">
+		<div class="relative py-2">
 			<span
 				aria-hidden="true"
-				class="watermark-title block text-[clamp(3.2rem,9.5vw,8.2rem)] uppercase tracking-tighter"
+				class="watermark-title watermark-parallax block text-[clamp(3.2rem,9.5vw,8.2rem)] uppercase tracking-tighter"
 			>
 				ABOUT
 			</span>
 			<div class="relative -mt-6 sm:-mt-11 flex flex-wrap items-end justify-between gap-4">
 				<div>
 					<h2
+						use:reveal={{ delay: 0, y: 20 }}
 						class="font-display text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-zinc-100"
 					>
 						<span class="text-emerald-400">/</span>ABOUT
 					</h2>
 				</div>
 
-				<div class="flex flex-wrap items-center gap-2">
+				<div use:reveal={{ delay: 90, y: 18 }} class="flex flex-wrap items-center gap-2">
 					<span
 						class="font-mono-code inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-950/60 px-3.5 py-1 text-xs font-medium text-emerald-300"
 					>
@@ -51,6 +52,7 @@
 		<div class="mt-8 grid grid-cols-1 gap-5 lg:grid-cols-12 lg:items-stretch">
 			<!-- Left Column (7 Cols): Personal Identity & Software Engineering Narrative -->
 			<div
+				use:reveal={{ delay: 0 }}
 				class="relative flex flex-col justify-between overflow-hidden rounded-3xl border border-white/10 bg-[#090c0e]/90 p-6 sm:p-8 shadow-[0_20px_50px_rgba(0,0,0,0.5)] lg:col-span-7"
 			>
 				<div>
@@ -88,6 +90,7 @@
 			<div class="flex flex-col gap-5 lg:col-span-5">
 				<!-- Academic Spotlight Card (Compact Natural Flow, No Stretched Empty Gap) -->
 				<div
+					use:reveal={{ delay: 100 }}
 					class="group relative flex flex-col justify-center overflow-hidden rounded-3xl border border-emerald-500/40 bg-gradient-to-br from-[#0e1f1a] via-[#0b1613] to-[#090d0e] p-6 sm:p-7 shadow-[0_20px_50px_rgba(16,185,129,0.12)]"
 				>
 					<div class="flex items-start justify-between gap-4">
@@ -147,6 +150,7 @@
 
 				<!-- Languages Card (Bahasa Indonesia: Native | English: Intermediate) -->
 				<div
+					use:reveal={{ delay: 180 }}
 					class="flex flex-1 flex-col justify-center rounded-3xl border border-white/10 bg-[#090c0e]/90 p-6 sm:p-7 shadow-[0_20px_50px_rgba(0,0,0,0.4)]"
 				>
 					<div class="mb-4 flex items-center justify-between">
@@ -182,6 +186,7 @@
 
 			<!-- Bottom Row (12 Cols): Core Readings & Engineering Principles (Single-Row Infinite Marquee) -->
 			<div
+				use:reveal={{ delay: 220 }}
 				class="overflow-hidden rounded-3xl border border-white/10 bg-[#090c0e]/90 p-5 sm:p-6 shadow-[0_20px_50px_rgba(0,0,0,0.45)] lg:col-span-12"
 			>
 				<div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3.5">

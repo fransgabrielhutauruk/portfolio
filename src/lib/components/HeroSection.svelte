@@ -24,17 +24,9 @@
 
   function scrollToContact(event: MouseEvent) {
     event.preventDefault();
-    const allSlides = ["hero", "about", "experience", "work", "capabilities", "certifications"];
-    let topOffset = 0;
-
-    for (const id of allSlides) {
-      const el = document.getElementById(id);
-      if (el) {
-        topOffset += el.offsetHeight;
-      }
-    }
-
-    window.scrollTo({ top: topOffset, behavior: "smooth" });
+    document
+      .getElementById("contact")
+      ?.scrollIntoView({ behavior: "smooth", block: "start" });
     history.replaceState(null, "", "#contact");
   }
 </script>
@@ -44,7 +36,7 @@
   aria-label="Perkenalan Utama"
   onmousemove={handleHeroMouseMove}
   style="--spot-x: {spotlightX}%; --spot-y: {spotlightY}%;"
-  class="sticky top-0 z-10 flex min-h-screen flex-col justify-between overflow-hidden bg-[#09090b] pt-24 pb-24 sm:pt-28 sm:pb-36"
+  class="relative flex min-h-[100svh] flex-col justify-between overflow-x-clip bg-[#09090b] pt-24 pb-16 sm:pt-28 sm:pb-24"
 >
   <!-- Animated Emerald Studio Ambient Backlight + Interactive Cursor Spotlight -->
   <div
@@ -163,7 +155,7 @@
           / KONEKSI LANGSUNG
         </p>
         <div
-          class="flex flex-wrap lg:flex-col gap-2.5 w-full sm:w-auto lg:w-52"
+          class="grid grid-cols-2 sm:flex sm:flex-wrap lg:flex-col gap-3 w-full sm:w-auto lg:w-52"
         >
           {#each profile.socials as social}
             {@const isExternal = social.href.startsWith("http")}
@@ -172,7 +164,7 @@
               download={!isExternal ? "" : undefined}
               target={isExternal ? "_blank" : undefined}
               rel={isExternal ? "noopener noreferrer" : undefined}
-              class="group flex items-center justify-between gap-3 rounded-full border border-white/10 bg-zinc-900/75 px-4 py-2.5 text-xs sm:text-sm font-medium text-zinc-300 backdrop-blur-md transition-all duration-300 hover:-translate-x-0.5 hover:border-emerald-500/50 hover:bg-emerald-950/40 hover:text-zinc-100"
+              class="group flex min-h-[44px] items-center justify-between gap-3 rounded-full border border-white/10 bg-zinc-900/75 px-4 py-3 text-xs sm:text-sm font-medium text-zinc-300 backdrop-blur-md transition-all duration-300 hover:-translate-x-0.5 hover:border-emerald-500/50 hover:bg-emerald-950/40 hover:text-zinc-100"
             >
               <span class="flex items-center gap-2.5">
                 {#if social.label === "GitHub"}

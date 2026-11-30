@@ -10,6 +10,7 @@
     MessageCircle,
   } from "lucide-svelte";
   import { portfolioData } from "$lib/data/portfolio";
+  import { reveal } from "$lib/actions/reveal";
 
   const { profile } = portfolioData;
 
@@ -53,36 +54,40 @@
 
 <footer
   id="contact"
-  class="scroll-slide-curtain z-[70] flex min-h-screen flex-col justify-between overflow-hidden rounded-t-[2.25rem] sm:rounded-t-[3rem] border-t border-emerald-500/35 bg-[#0d1016] pt-16 pb-6 sm:pt-24"
+  class="relative flex flex-col justify-between overflow-x-clip bg-[#0d1016] pt-24 pb-8 sm:pt-32"
 >
+  <div class="section-divider" aria-hidden="true"></div>
+
   <!-- Ambient Emerald Glow -->
   <div
     class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(16,185,129,0.14),transparent_65%)]"
   ></div>
 
-  <!-- Top Curtain Pull-Bar Indicator -->
-  <div
-    class="relative z-10 mx-auto h-1.5 w-16 rounded-full bg-emerald-500/35"
-  ></div>
-
-  <!-- Center CTA Content (00:15 - 00:16 Reference: HAVE A PROJECT IN MIND?) -->
+  <!-- Center CTA Content -->
   <div
     class="relative z-10 mx-auto my-auto flex max-w-4xl flex-col items-center px-4 py-14 text-center sm:px-8"
   >
     <h2
+      use:reveal={{ delay: 0 }}
       class="font-display text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-zinc-100"
     >
       MARI <span class="text-emerald-400">TERHUBUNG</span>
     </h2>
 
-    <p class="mt-5 max-w-2xl text-sm sm:text-lg leading-relaxed text-zinc-400">
+    <p
+      use:reveal={{ delay: 80 }}
+      class="mt-5 max-w-2xl text-sm sm:text-lg leading-relaxed text-zinc-400"
+    >
       Saya terbuka untuk kesempatan kerja <strong class="text-zinc-200"
         >Full-Time.</strong
       >
     </p>
 
     <!-- Primary Direct Action Buttons for Indonesian Recruiters & Clients -->
-    <div class="mt-9 flex flex-wrap items-center justify-center gap-3.5">
+    <div
+      use:reveal={{ delay: 150 }}
+      class="mt-9 flex flex-wrap items-center justify-center gap-3.5"
+    >
       <a
         href={profile.whatsappUrl}
         target="_blank"
@@ -111,34 +116,33 @@
       </button>
     </div>
 
-    <!-- Secondary Quick Links Row -->
+    <!-- Secondary Quick Links Row (Accessible >=44px Pill Targets) -->
     <div
-      class="mt-8 flex flex-wrap items-center justify-center gap-4 text-xs sm:text-sm text-zinc-400"
+      use:reveal={{ delay: 220 }}
+      class="mt-8 flex flex-wrap items-center justify-center gap-3"
     >
       <a
         href={profile.socials[0].href}
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex items-center gap-1.5 hover:text-emerald-300 transition"
+        class="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/10 bg-zinc-900/65 px-4 py-2.5 text-xs sm:text-sm font-medium text-zinc-300 transition hover:border-emerald-500/40 hover:bg-emerald-950/35 hover:text-emerald-300"
       >
         <Github class="h-4 w-4 text-emerald-400" />
         <span>GitHub</span>
       </a>
-      <span>•</span>
       <a
         href={profile.socials[1].href}
         target="_blank"
         rel="noopener noreferrer"
-        class="inline-flex items-center gap-1.5 hover:text-emerald-300 transition"
+        class="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/10 bg-zinc-900/65 px-4 py-2.5 text-xs sm:text-sm font-medium text-zinc-300 transition hover:border-emerald-500/40 hover:bg-emerald-950/35 hover:text-emerald-300"
       >
         <Linkedin class="h-4 w-4 text-emerald-400" />
         <span>LinkedIn</span>
       </a>
-      <span>•</span>
       <a
         href={profile.cvUrl}
         download
-        class="inline-flex items-center gap-1.5 hover:text-emerald-300 transition"
+        class="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/10 bg-zinc-900/65 px-4 py-2.5 text-xs sm:text-sm font-medium text-zinc-300 transition hover:border-emerald-500/40 hover:bg-emerald-950/35 hover:text-emerald-300"
       >
         <FileDown class="h-4 w-4 text-emerald-400" />
         <span>Unduh CV (PDF)</span>
