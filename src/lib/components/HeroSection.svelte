@@ -7,9 +7,14 @@
     MessageCircle,
     BriefcaseBusiness,
   } from "lucide-svelte";
-  import { portfolioData } from "$lib/data/portfolio";
+  import { getPortfolioData } from "$lib/data/portfolio";
+  import { getUiText } from "$lib/data/ui";
+  import { i18n } from "$lib/stores/i18n.svelte";
 
-  const { profile } = portfolioData;
+  let data = $derived(getPortfolioData(i18n.locale));
+  let profile = $derived(data.profile);
+  let ui = $derived(getUiText(i18n.locale));
+
   let portraitHovered = $state(false);
   let spotlightX = $state(50);
   let spotlightY = $state(28);
@@ -33,7 +38,7 @@
 
 <section
   id="hero"
-  aria-label="Perkenalan Utama"
+  aria-label={ui.hero.sectionAria}
   onmousemove={handleHeroMouseMove}
   style="--spot-x: {spotlightX}%; --spot-y: {spotlightY}%;"
   class="relative flex min-h-[100svh] flex-col justify-between overflow-x-clip bg-[#09090b] pt-24 pb-16 sm:pt-28 sm:pb-24"
@@ -96,7 +101,7 @@
             onclick={scrollToContact}
             class="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-zinc-100 px-6 py-3 text-sm font-semibold text-zinc-950 transition-all duration-300 hover:-translate-y-0.5 hover:bg-emerald-400 hover:shadow-[0_0_32px_rgba(16,185,129,0.45)]"
           >
-            <span>Let's Connect</span>
+            <span>{ui.hero.ctaConnect}</span>
             <ArrowUpRight
               class="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
             />
@@ -127,13 +132,13 @@
               : 'border-white/15'}"
           >
             <BriefcaseBusiness class="h-4 w-4" />
-            <span>Open To Work</span>
+            <span>{ui.hero.openToWork}</span>
           </div>
 
           <!-- Portrait Cutout Image (LCP Candidate -> fetchpriority="high" per modern-web-guidance) -->
           <img
             src={profile.avatarCutout}
-            alt="Potret {profile.fullName} — {profile.role}"
+            alt="{ui.hero.portraitAltPrefix} {profile.fullName} — {profile.role}"
             fetchpriority="high"
             width="540"
             height="540"
@@ -152,7 +157,7 @@
         <p
           class="font-mono-code mb-3 text-xs uppercase tracking-widest text-zinc-500"
         >
-          / KONEKSI LANGSUNG
+          {ui.hero.directConnectLabel}
         </p>
         <div
           class="grid grid-cols-2 sm:flex sm:flex-wrap lg:flex-col gap-3 w-full sm:w-auto lg:w-52"
@@ -167,15 +172,15 @@
               class="group flex min-h-[44px] items-center justify-between gap-3 rounded-full border border-white/10 bg-zinc-900/75 px-4 py-3 text-xs sm:text-sm font-medium text-zinc-300 backdrop-blur-md transition-all duration-300 hover:-translate-x-0.5 hover:border-emerald-500/50 hover:bg-emerald-950/40 hover:text-zinc-100"
             >
               <span class="flex items-center gap-2.5">
-                {#if social.label === "GitHub"}
+                {#if social.id === "github"}
                   <Github
                     class="h-4 w-4 text-emerald-400 transition-transform duration-300 group-hover:scale-110"
                   />
-                {:else if social.label === "LinkedIn"}
+                {:else if social.id === "linkedin"}
                   <Linkedin
                     class="h-4 w-4 text-emerald-400 transition-transform duration-300 group-hover:scale-110"
                   />
-                {:else if social.label === "WhatsApp"}
+                {:else if social.id === "whatsapp"}
                   <MessageCircle
                     class="h-4 w-4 text-emerald-400 transition-transform duration-300 group-hover:scale-110"
                   />

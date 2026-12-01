@@ -1,14 +1,18 @@
 <script lang="ts">
-	import { ArrowUpRight, Briefcase, Building2, Calendar, CheckCircle2, Globe, MapPin } from 'lucide-svelte';
-	import { portfolioData } from '$lib/data/portfolio';
+	import { ArrowUpRight, Building2, Calendar, CheckCircle2, Globe, MapPin } from 'lucide-svelte';
+	import { getPortfolioData } from '$lib/data/portfolio';
+	import { getUiText } from '$lib/data/ui';
+	import { i18n } from '$lib/stores/i18n.svelte';
 	import { reveal } from '$lib/actions/reveal';
 
-	const { experiences } = portfolioData;
+	let data = $derived(getPortfolioData(i18n.locale));
+	let experiences = $derived(data.experiences);
+	let ui = $derived(getUiText(i18n.locale));
 </script>
 
 <section
 	id="experience"
-	aria-label="Pengalaman Profesional & Magang"
+	aria-label={ui.experience.sectionAria}
 	class="relative overflow-x-clip bg-[#07120e] px-4 py-20 sm:px-8 sm:py-28"
 >
 	<div class="section-divider" aria-hidden="true"></div>
@@ -33,13 +37,13 @@
 						use:reveal={{ delay: 0, y: 20 }}
 						class="font-display text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-zinc-100"
 					>
-						<span class="text-emerald-400">/</span>EXPERIENCE
+						<span class="text-emerald-400">/</span>{ui.experience.heading}
 					</h2>
 					<p
 						use:reveal={{ delay: 90, y: 18 }}
 						class="mt-2 max-w-xl text-sm sm:text-base text-zinc-400"
 					>
-						Perjalanan profesional dalam mengembangkan aplikasi dan berkolaborasi di lingkungan industri.
+						{ui.experience.subtitle}
 					</p>
 				</div>
 
@@ -154,7 +158,7 @@
 								<p
 									class="font-mono-code mb-3 text-[11px] font-semibold uppercase tracking-widest text-zinc-400"
 								>
-									Responsibilities &amp; Key Contributions
+									{ui.experience.responsibilitiesHeading}
 								</p>
 								<ul class="space-y-2.5">
 									{#each exp.responsibilities as item}

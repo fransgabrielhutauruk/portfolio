@@ -1,12 +1,16 @@
 <script lang="ts">
 	import { Plus, Code2, X } from 'lucide-svelte';
-	import { portfolioData } from '$lib/data/portfolio';
+	import { getPortfolioData } from '$lib/data/portfolio';
+	import { getUiText } from '$lib/data/ui';
+	import { i18n } from '$lib/stores/i18n.svelte';
 	import { reveal } from '$lib/actions/reveal';
 
-	const { capabilities } = portfolioData;
+	let data = $derived(getPortfolioData(i18n.locale));
+	let capabilities = $derived(data.capabilities);
+	let ui = $derived(getUiText(i18n.locale));
 
 	// Default first row expanded
-	let activeId = $state<string | null>(capabilities[0].id);
+	let activeId = $state<string | null>('cap-backend');
 
 	function toggleRow(id: string) {
 		activeId = activeId === id ? null : id;
@@ -21,6 +25,7 @@
 
 <section
 	id="capabilities"
+	aria-label={ui.capabilities.sectionAria}
 	class="relative overflow-x-clip bg-[#09090b] px-4 py-20 sm:px-8 sm:py-28"
 >
 	<div class="section-divider" aria-hidden="true"></div>
@@ -39,7 +44,7 @@
 					use:reveal={{ delay: 0, y: 20 }}
 					class="font-display text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-zinc-100"
 				>
-					<span class="text-emerald-400">/</span>KEAHLIAN &amp; TECH STACK
+					<span class="text-emerald-400">/</span>{ui.capabilities.heading}
 				</h2>
 			</div>
 		</div>
@@ -112,7 +117,7 @@
 											{#if skill.logo}
 												<img
 													src={skill.logo}
-													alt="Logo {skill.name}"
+													alt=""
 													loading="lazy"
 													width="20"
 													height="20"

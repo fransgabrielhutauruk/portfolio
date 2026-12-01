@@ -1,14 +1,19 @@
 <script lang="ts">
-	import { Award, BookOpen, Code2, Globe2, GraduationCap, MapPin } from 'lucide-svelte';
-	import { portfolioData } from '$lib/data/portfolio';
+	import { Award, BookOpen, Globe2, GraduationCap, MapPin } from 'lucide-svelte';
+	import { getPortfolioData } from '$lib/data/portfolio';
+	import { getUiText } from '$lib/data/ui';
+	import { i18n } from '$lib/stores/i18n.svelte';
 	import { reveal } from '$lib/actions/reveal';
 
-	const { profile, about } = portfolioData;
+	let data = $derived(getPortfolioData(i18n.locale));
+	let profile = $derived(data.profile);
+	let about = $derived(data.about);
+	let ui = $derived(getUiText(i18n.locale));
 </script>
 
 <section
 	id="about"
-	aria-label="Tentang {profile.fullName}"
+	aria-label="{ui.about.sectionAriaPrefix} {profile.fullName}"
 	class="relative overflow-x-clip bg-[#0c1110] px-4 py-20 sm:px-8 sm:py-28"
 >
 	<div class="section-divider" aria-hidden="true"></div>
@@ -33,7 +38,7 @@
 						use:reveal={{ delay: 0, y: 20 }}
 						class="font-display text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-zinc-100"
 					>
-						<span class="text-emerald-400">/</span>ABOUT
+						<span class="text-emerald-400">/</span>{ui.about.heading}
 					</h2>
 				</div>
 
@@ -42,7 +47,7 @@
 						class="font-mono-code inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-950/60 px-3.5 py-1 text-xs font-medium text-emerald-300"
 					>
 						<MapPin class="h-3.5 w-3.5 text-emerald-400" />
-						<span>{profile.location} • Open to Relocate</span>
+						<span>{profile.location} • {ui.about.relocateBadge}</span>
 					</span>
 				</div>
 			</div>
@@ -59,7 +64,7 @@
 					<div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
 						<div>
 							<p class="font-mono-code text-xs uppercase tracking-widest text-emerald-400">
-								/ PROFIL SINGKAT
+								{ui.about.briefProfileLabel}
 							</p>
 							<h3 class="font-display mt-1 text-2xl sm:text-3xl font-bold text-zinc-100">
 								{profile.fullName}
@@ -76,7 +81,7 @@
 
 				<!-- Subtle Bottom Focus Tags -->
 				<div class="mt-6 flex flex-wrap items-center gap-2 border-t border-white/10 pt-4">
-					{#each ['Full-Stack', 'System Design', 'Business Process', 'Maintainable Code', 'Collaboration'] as tag}
+					{#each ui.about.focusTags as tag}
 						<span
 							class="font-mono-code rounded-full border border-white/10 bg-zinc-900/80 px-3.5 py-1 text-xs text-zinc-300 transition hover:border-emerald-500/35 hover:text-emerald-300"
 						>
@@ -99,7 +104,7 @@
 								class="font-mono-code inline-flex items-center gap-1.5 rounded-full border border-emerald-400/35 bg-emerald-500/15 px-3 py-1 text-[11px] font-semibold text-emerald-300"
 							>
 								<GraduationCap class="h-3.5 w-3.5" />
-								<span>EDUCATION • {about.education.period}</span>
+								<span>{ui.about.educationBadge} • {about.education.period}</span>
 							</span>
 							<h3
 								class="font-display mt-3 text-xl sm:text-2xl font-extrabold tracking-tight text-white"
@@ -119,7 +124,7 @@
 							class="shrink-0 rounded-2xl border border-emerald-400/40 bg-zinc-950/80 px-4 py-3 text-center backdrop-blur-md"
 						>
 							<span class="font-mono-code block text-[10px] uppercase tracking-wider text-zinc-400">
-								IPK / CGPA
+								{ui.about.gpaLabel}
 							</span>
 							<div class="font-display mt-0.5 flex items-baseline justify-center gap-0.5">
 								<span class="text-2xl sm:text-3xl font-extrabold text-emerald-400">
@@ -157,7 +162,7 @@
 						<div class="flex items-center gap-2">
 							<Globe2 class="h-4 w-4 text-emerald-400" />
 							<span class="font-mono-code text-xs font-semibold uppercase tracking-wider text-zinc-300">
-								Languages &amp; Communication
+								{ui.about.languagesTitle}
 							</span>
 						</div>
 					</div>
@@ -193,7 +198,7 @@
 					<div class="flex items-center gap-2">
 						<BookOpen class="h-4 w-4 text-emerald-400" />
 						<span class="font-mono-code text-xs font-semibold uppercase tracking-wider text-emerald-400">
-							/ READINGS &amp; ENGINEERING REFERENCES
+							{ui.about.readingsLabel}
 						</span>
 					</div>
 				</div>

@@ -1,10 +1,14 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { ArrowUpRight, CheckCircle2, ChevronLeft, ChevronRight, ExternalLink } from 'lucide-svelte';
-	import { portfolioData } from '$lib/data/portfolio';
+	import { ArrowUpRight, CheckCircle2, ChevronLeft, ChevronRight } from 'lucide-svelte';
+	import { getPortfolioData } from '$lib/data/portfolio';
+	import { getUiText } from '$lib/data/ui';
+	import { i18n } from '$lib/stores/i18n.svelte';
 	import { reveal } from '$lib/actions/reveal';
 
-	const { projects } = portfolioData;
+	let data = $derived(getPortfolioData(i18n.locale));
+	let projects = $derived(data.projects);
+	let ui = $derived(getUiText(i18n.locale));
 
 	let currentIndex = $state(0);
 	let visibleCount = $state(2);
@@ -63,7 +67,7 @@
 
 <section
 	id="work"
-	aria-label="Proyek Pilihan"
+	aria-label={ui.work.sectionAria}
 	class="relative overflow-x-clip bg-[#11141b] px-4 py-20 sm:px-8 sm:py-28"
 >
 	<div class="section-divider" aria-hidden="true"></div>
@@ -81,20 +85,20 @@
 				use:reveal={{ delay: 0, y: 20 }}
 				class="font-display relative -mt-8 sm:-mt-14 text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-zinc-100"
 			>
-				<span class="text-emerald-400">/</span>SELECTED WORK
+				<span class="text-emerald-400">/</span>{ui.work.heading}
 			</h2>
 			<p
 				use:reveal={{ delay: 90, y: 18 }}
 				class="mt-3 max-w-xl text-sm sm:text-base text-zinc-400"
 			>
-				Kumpulan aplikasi web Full-Stack siap produksi yang dirancang dan dikembangkan secara end-to-end.
+				{ui.work.subtitle}
 			</p>
 		</div>
 
 		<!-- Mobile Top Navigation Bar (Above Card so Card Gets Full Width on Phone) -->
 		<div use:reveal={{ delay: 100, y: 16 }} class="mt-8 flex items-center justify-between md:hidden">
 			<span class="font-mono-code text-xs text-zinc-400">
-				SLIDE <strong class="text-emerald-400">0{currentIndex + 1}</strong> / 0{maxIndex + 1}
+				{ui.work.slideLabel} <strong class="text-emerald-400">0{currentIndex + 1}</strong> / 0{maxIndex + 1}
 			</span>
 
 			<div class="flex items-center gap-2.5">
@@ -102,7 +106,7 @@
 					type="button"
 					onclick={prevSlide}
 					disabled={currentIndex === 0}
-					aria-label="Proyek sebelumnya"
+					aria-label={ui.work.prevAria}
 					class="inline-flex h-10 w-10 items-center justify-center rounded-full border backdrop-blur-md transition duration-200 {currentIndex ===
 					0
 						? 'border-white/10 bg-zinc-900/40 text-zinc-600 cursor-not-allowed'
@@ -115,7 +119,7 @@
 					type="button"
 					onclick={nextSlide}
 					disabled={currentIndex >= maxIndex}
-					aria-label="Proyek selanjutnya"
+					aria-label={ui.work.nextAria}
 					class="inline-flex h-10 w-10 items-center justify-center rounded-full border backdrop-blur-md transition duration-200 {currentIndex >=
 					maxIndex
 						? 'border-white/10 bg-zinc-900/40 text-zinc-600 cursor-not-allowed'
@@ -133,7 +137,7 @@
 				type="button"
 				onclick={prevSlide}
 				disabled={currentIndex === 0}
-				aria-label="Proyek sebelumnya"
+				aria-label={ui.work.prevAria}
 				class="z-20 hidden md:inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full border backdrop-blur-md transition duration-200 {currentIndex ===
 				0
 					? 'border-white/10 bg-zinc-900/40 text-zinc-600 cursor-not-allowed'
@@ -146,7 +150,7 @@
 			<div
 				role="region"
 				aria-roledescription="carousel"
-				aria-label="Daftar proyek pilihan"
+				aria-label={ui.work.carouselAria}
 				ontouchstart={handleTouchStart}
 				ontouchend={handleTouchEnd}
 				class="min-w-0 flex-1 overflow-hidden touch-pan-y py-2 -my-2"
@@ -271,7 +275,7 @@
 				type="button"
 				onclick={nextSlide}
 				disabled={currentIndex >= maxIndex}
-				aria-label="Proyek selanjutnya"
+				aria-label={ui.work.nextAria}
 				class="z-20 hidden md:inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full border backdrop-blur-md transition duration-200 {currentIndex >=
 				maxIndex
 					? 'border-white/10 bg-zinc-900/40 text-zinc-600 cursor-not-allowed'
@@ -287,7 +291,7 @@
 				<button
 					type="button"
 					onclick={() => (currentIndex = idx)}
-					aria-label="Ke slide proyek {idx + 1}"
+					aria-label="{ui.work.goToSlidePrefix} {idx + 1}"
 					class="h-1.5 rounded-full transition-all duration-300 cursor-pointer {currentIndex === idx
 						? 'w-7 bg-emerald-400'
 						: 'w-2 bg-white/20 hover:bg-white/40'}"
