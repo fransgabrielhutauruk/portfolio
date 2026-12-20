@@ -166,7 +166,7 @@
             {@const isExternal = social.href.startsWith("http")}
             <a
               href={social.href}
-              download={!isExternal ? "" : undefined}
+              download={!isExternal ? profile.cvFileName : undefined}
               target={isExternal ? "_blank" : undefined}
               rel={isExternal ? "noopener noreferrer" : undefined}
               class="group flex min-h-[44px] items-center justify-between gap-3 rounded-full border border-white/10 bg-zinc-900/75 px-4 py-3 text-xs sm:text-sm font-medium text-zinc-300 backdrop-blur-md transition-all duration-300 hover:-translate-x-0.5 hover:border-emerald-500/50 hover:bg-emerald-950/40 hover:text-zinc-100"

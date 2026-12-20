@@ -112,6 +112,7 @@ export interface PortfolioData {
     email: string;
     whatsappUrl: string;
     cvUrl: string;
+    cvFileName: string;
     avatarCutout: string;
     socials: SocialItem[];
   };
@@ -149,7 +150,8 @@ const SHARED_PROFILE_BASE = {
   role: "Full-Stack Web Developer",
   location: "Riau, Indonesia",
   email: "fransgabriel17@gmail.com",
-  cvUrl: "/cv-frans.pdf",
+  cvUrl: "/CV%20-%20Frans%20Gabriel%20Hutauruk.pdf",
+  cvFileName: "CV - Frans Gabriel Hutauruk.pdf",
   avatarCutout: "/images/foto-profile.webp",
 } as const;
 

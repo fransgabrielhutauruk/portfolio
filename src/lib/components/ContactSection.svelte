@@ -145,7 +145,7 @@
       </a>
       <a
         href={profile.cvUrl}
-        download
+        download={profile.cvFileName}
         class="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/10 bg-zinc-900/65 px-4 py-2.5 text-xs sm:text-sm font-medium text-zinc-300 transition hover:border-emerald-500/40 hover:bg-emerald-950/35 hover:text-emerald-300"
       >
         <FileDown class="h-4 w-4 text-emerald-400" />
